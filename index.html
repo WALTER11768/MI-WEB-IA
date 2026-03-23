@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Money</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #000;
+    color: #fff;
+}
+
+.container {
+    text-align: center;
+    margin-top: 80px;
+    padding: 20px;
+}
+
+input {
+    display: block;
+    margin: 10px auto;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    width: 220px;
+    background: #111;
+    color: white;
+}
+
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 12px;
+    background: #fff;
+    color: black;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.hidden {
+    display: none;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #222;
+}
+
+.logo {
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+.card {
+    background: #111;
+    padding: 25px;
+    border-radius: 16px;
+    width: 320px;
+    text-align: left;
+    line-height: 1.6;
+}
+
+.locked {
+    opacity: 0.4;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #777;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login" class="container">
+    <h2>Iniciar sesión</h2>
+    <input type="text" id="user" placeholder="Usuario">
+    <input type="password" id="pass" placeholder="Contraseña">
+    <button onclick="login()">Entrar</button>
+    <p><a href="#" onclick="showRegister()">Crear cuenta</a></p>
+</div>
+
+<!-- REGISTRO -->
+<div id="register" class="container hidden">
+    <h2>Crear cuenta</h2>
+    <input type="text" id="newUser" placeholder="Usuario">
+    <input type="password" id="newPass" placeholder="Contraseña">
+    <button onclick="register()">Registrarme</button>
+    <p><a href="#" onclick="showLogin()">Volver</a></p>
+</div>
+
+<!-- APP -->
+<div id="app" class="hidden">
+
+<header>
+    <div class="logo">AI Money</div>
+    <button onclick="logout()">Salir</button>
+</header>
+
+<div class="cards">
+
+    <!-- MÉTODO 1 -->
+    <div class="card">
+        <h3>🆓 Cómo empezar desde cero</h3>
+        <p>
+        Hoy en día, la inteligencia artificial ha cambiado completamente la forma de generar dinero.
+        Ya no necesitas experiencia, estudios avanzados o grandes inversiones para comenzar.
+
+        Puedes utilizar herramientas de IA para generar ideas, escribir textos, crear contenido e incluso automatizar tareas.
+        Esto permite que cualquier persona pueda empezar desde casa.
+
+        El primer paso es elegir un enfoque: contenido, servicios o automatización.
+        Luego debes aprender a usar herramientas básicas y comenzar a aplicar lo aprendido.
+
+        Lo más importante no es saber todo, sino empezar y mejorar con el tiempo.
+        </p>
+    </div>
+
+    <!-- MÉTODO 2 -->
+    <div class="card">
+        <h3>🆓 Crear contenido para ganar dinero</h3>
+        <p>
+        Una de las formas más rápidas de generar ingresos con IA es a través del contenido.
+
+        Puedes crear videos para TikTok, YouTube Shorts o Reels sin necesidad de mostrar tu cara.
+        Usando inteligencia artificial puedes generar guiones, imágenes y voces automáticamente.
+
+        Cuando uno de tus videos se vuelve viral, puedes ganar dinero mediante:
+        afiliados, promoción de productos o tráfico hacia tu página web.
+
+        Este método es ideal para empezar porque no requiere inversión,
+        solo constancia, creatividad y disciplina.
+        </p>
+    </div>
+
+    <!-- MÉTODO 3 -->
+    <div class="card">
+        <h3>🆓 Mentalidad y crecimiento</h3>
+        <p>
+        La mayoría de las personas no gana dinero porque se rinde demasiado rápido.
+
+        Para tener éxito con inteligencia artificial necesitas disciplina y enfoque.
+        No se trata de ganar dinero en un día, sino de construir algo con el tiempo.
+
+        Aprende todos los días, prueba diferentes métodos y analiza qué funciona.
+        La IA es solo una herramienta, pero el verdadero crecimiento depende de ti.
+
+        Si eres constante, los resultados llegarán.
+        </p>
+    </div>
+
+    <!-- PREMIUM -->
+    <div id="premiumCard" class="card locked">
+        <h3>🔒 Contenido Premium (Videos)</h3>
+        <p id="premiumText">
+        En esta sección encontrarás videos exclusivos donde se explica paso a paso
+        cómo generar ingresos reales con inteligencia artificial.
+
+        Aprenderás estrategias avanzadas, automatización, creación de sistemas
+        y métodos que pueden escalarse para generar dinero constantemente.
+
+        Este contenido está diseñado para personas que quieren resultados reales.
+        </p>
+        <button onclick="unlock()">Desbloquear acceso</button>
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 - AI Money | Creado por Walter</p>
+</footer>
+
+</div>
+
+<script>
+
+function register() {
+    let user = document.getElementById("newUser").value;
+    let pass = document.getElementById("newPass").value;
+
+    if(user && pass){
+        localStorage.setItem("user", user);
+        localStorage.setItem("pass", pass);
+        localStorage.setItem("premium", "false");
+
+        alert("Cuenta creada");
+        showLogin();
+    }
+}
+
+function login() {
+    let user = document.getElementById("user").value;
+    let pass = document.getElementById("pass").value;
+
+    if(user === localStorage.getItem("user") && pass === localStorage.getItem("pass")){
+        document.getElementById("login").classList.add("hidden");
+        document.getElementById("app").classList.remove("hidden");
+        checkPremium();
+    } else {
+        alert("Datos incorrectos");
+    }
+}
+
+function logout() {
+    document.getElementById("app").classList.add("hidden");
+    document.getElementById("login").classList.remove("hidden");
+}
+
+function showRegister(){
+    document.getElementById("login").classList.add("hidden");
+    document.getElementById("register").classList.remove("hidden");
+}
+
+function showLogin(){
+    document.getElementById("register").classList.add("hidden");
+    document.getElementById("login").classList.remove("hidden");
+}
+
+function unlock(){
+    alert("Aquí conectarás pagos en el futuro 💰");
+    localStorage.setItem("premium", "true");
+    checkPremium();
+}
+
+function checkPremium(){
+    if(localStorage.getItem("premium") === "true"){
+        document.getElementById("premiumCard").classList.remove("locked");
+        document.getElementById("premiumText").innerText = "Acceso desbloqueado. Aquí irán los videos exclusivos 🎥";
+    }
+}
+
+</script>
+
+</body>
+</html>
